@@ -1,0 +1,62 @@
+Before he joins (2 minutes)
+Use one browser, and type the usernames yourself, because the browser may auto-fill admin.
+Run ./run.ps1 and wait for Application startup complete.
+If the date is after 29 December, first run .venv\Scripts\python.exe scripts/generate_samples.py.
+Sign out so the sign-in page is showing.
+1. Opening (30 seconds)
+
+Say: "In a company acquisition, the buyer has to read the other company's contracts. This app reads each PDF, pulls out 12 key facts, and shows the page and the exact sentence where it found each one. A human reviewer then checks every fact. The AI does the first reading, and the human stays accountable."
+
+2. Sign in and create a job
+
+Click: Sign in as reviewer1, click New job, name it Project Falcon Live, company Northwind Holdings, deal code MNA-2026-001.
+
+Say: "Each deal is one job. Each reviewer sees only their own jobs."
+
+3. Upload
+
+Click: Upload C1_MSA.pdf first, then select the other 7 files together: C2, C3, C4, C5, C6, the C1 copy and fake_contract.pdf.
+
+Say: "The app accepts real PDFs only. It rejected the duplicate by comparing file fingerprints, and it rejected the fake PDF by checking the file signature, not the name. C6 is a scanned image, so it fails with 'No readable text', because OCR is out of scope for this training build. One bad file doesn't stop the others."
+
+4. Review
+
+Click: Continue to review. Click an Evidence link, and the PDF opens at the page with the snippet. Edit C2's termination notice to 45 with the reason Demo edit. Flag C3's total value with a note. Open one History.
+
+Say: "Every fact shows its source. If I edit, I must give a reason, and the original value is kept. The history records who changed what, when and why. That is the audit trail."
+
+5. Completion rule
+
+Click: Accept the rest (you can speed up by doing C1 and C2 only, and saying the others are done), then click Complete review.
+
+Say: "The app refuses to complete while anything is flagged, unreviewed or failed, and it lists exactly what is outstanding." Then click Manage documents, remove C6, accept the flagged field, and Complete review again. Confirm.
+
+Say: "It asks for confirmation. Once completed, the job is read-only, and the server enforces that."
+
+6. Intelligence
+
+Click: Contract intelligence. Apply the Change of control = Yes filter, then Export CSV.
+
+Say: "Totals are kept per currency, because USD and EUR must not be added together. The expiry buckets come from the contract dates, and the CSV matches the filtered table."
+
+7. Chat
+
+Click: Contract chat. Ask: What is the governing law of the supply agreement? Click the C4_Supply.pdf citation. Then ask: What is the CEO's salary?
+
+Say: "Every answer cites its document and page. If the answer isn't in the documents, it says it couldn't find it. It never invents an answer."
+
+8. Access control
+
+Click: Sign out, sign in as reviewer2. Type localhost:8000/jobs/<job number>/review (use the number from the address bar earlier), then localhost:8000/admin. Sign in as admin and open the audit log, filtered by AUTHZ_DENIED.
+
+Say: "reviewer2 sees no jobs, and gets 'Not Found' for another user's job, so the app doesn't even reveal it exists. The admin page gives 'Forbidden', and the attempt is recorded. These checks happen on the server."
+
+9. Admin configuration
+
+Click: As admin, open Field configuration, untick Payment terms, click Review changes, read the impact message, and confirm. Then, as reviewer1, create a new job and upload C1_MSA.pdf. Re-enable the field afterwards.
+
+Say: "Changes apply only to new uploads. Existing results never change silently, and each change is versioned and audited."
+
+10. Evidence and honesty (1 minute)
+
+Say: "I have 70 passing automated tests, and extraction accuracy is 100% on our sample contracts. The extractor depends on contract wording, so that 100% is not a promise for any contract. My two readiness audits found four defects, which are fixed. One AI change broke the chat routes, my audit caught it, and I reverted it. I self-approved the labs while you were unavailable, so the approval line is still pending, and I need your decision."
